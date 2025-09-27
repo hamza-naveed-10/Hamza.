@@ -1,0 +1,161 @@
+QUESTION 1
+balance = 1000
+
+def atm_withdrawal():
+    print("Welcome to the ATM!")
+  
+    try:
+        withdrawal_amount = float(input("Enter withdrawal amount: "))
+      
+        if withdrawal_amount <= 0:
+            print("Amount must be more than zero.")
+        elif withdrawal_amount > balance:
+            print("Insufficient balance.")
+        else:
+            balance -= withdrawal_amount
+            print(f"Withdrawal successful. Remaining balance: ${balance:.2f}")
+    except ValueError:
+        print("Please enter a valid number.")
+
+    print("Thank you for using the ATM.")
+
+atm_withdrawal()
+
+QUESTION 2
+available_seats = 5
+
+def book_tickets():
+    print("Welcome to the Ticket Booking System!")
+    
+    try:
+        tickets = int(input("How many tickets would you like to book? "))
+        
+        if tickets <= 0:
+            print("You must book at least 1 ticket.")
+        elif tickets > available_seats:
+            print("Not enough seats available.")
+        else:
+            available_seats -= tickets
+            print(f"Booking confirmed! You have successfully booked {tickets} ticket(s).")
+    except ValueError:
+        print("Please enter a valid number.")
+    
+    print("Thank you for booking with us.")
+
+book_tickets()
+
+QUESTION 3 
+def add_to_cart():
+    try:
+        quantity = int(input("How many items would you like to buy? "))
+        
+        if quantity < 1:
+            print("You must buy at least one item.")
+        else:
+            print(f"You added {quantity} item(s) to your cart.")
+    except ValueError:
+        print("Please enter a valid quantity.")
+
+add_to_cart()
+
+QUESTION 4
+def day_of_week():
+    try:
+        day_num = int(input("Enter a number between 1 and 7: "))
+        
+        if 1 <= day_num <= 7:
+            days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+            print(days[day_num - 1])
+        else:
+            print("Please enter a number between 1 and 7.")
+    except ValueError:
+        print("Please enter a valid number.")
+
+day_of_week()
+
+QUESTION 5
+while True:
+    try:
+        days = int(input("Enter number of days late: "))
+        if days < 0:
+            print("Days late cannot be negative.")
+        else:
+            fine = days * 0.50
+            print(f"Total fine: ${fine:.2f}")
+            break
+    except ValueError:
+        print("Please enter a valid number.")
+
+QUESTION 6 
+class Book:
+    def __init__(self, title, author, year):
+        self.title = title
+        self.author = author
+        self.year = year
+
+book1 = Book("To Kill a Mockingbird", "Harper Lee", 1960)
+print(book1.title)
+print(book1.author)
+print(book1.year)
+
+QUESTION 7 
+class Book:
+    def __init__(self, title, author, year):
+        self.title = title
+        self.author = author
+        self.year = year
+    
+    def display_info(self):
+        print(f"'{self.title}' by {self.author}, published in {self.year}.")
+    
+    def is_classic(self):
+        print("This is a book.")
+
+book1 = Book("To Kill a Mockingbird", "Harper Lee", 1960)
+book1.display_info()
+book1.is_classic()
+
+QUESTION 8
+class Student:
+    def __init__(self, name, grade, age):
+        self.name = name
+        self.grade = grade
+        self.age = age
+    
+    def introduce(self):
+        print(f"My name is {self.name}, I am {self.age} years old.")
+    
+    def show_grade(self):
+        print(f"My grade is {self.grade}.")
+
+student1 = Student("Alice", "A", 16)
+student1.introduce()
+student1.show_grade()
+
+QUESTION 9
+class Light:
+    def turn_on(self):
+        print("The light is now ON.")
+
+    def check_status(self):
+        print("The light is bright and working.")
+
+
+lamp = Light()
+lamp.turn_on()
+lamp.check_status()
+
+QUESTION 10
+available_slots = [101, 102, 103, 104, 105]
+reserved = [106, 107, 108, 109, 110]
+
+try:
+    slot = int(input("Enter the slot number you want to reserve: "))
+    if slot in available_slots:
+        print(f"Slot {slot} is reserved for you.")
+    elif slot in reserved:
+        print(f"Slot {slot} is already reserved by someone else.")
+    else:
+        print(f"Slot {slot} does not exist.")
+except ValueError:
+    print("Invalid input. Please enter a valid slot number.")
